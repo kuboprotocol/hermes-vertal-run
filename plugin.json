@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vertal-run",
+  "version": "1.0.0",
+  "description": "Run Python, JavaScript, Bash, Go and Rust in isolated cloud sandboxes through Vertal Run's hosted MCP server, and read back stdout, stderr and the exit code.",
+  "author": {
+    "name": "Vertal Company",
+    "url": "https://vertalrun.com"
+  },
+  "homepage": "https://vertalrun.com/docs/#mcp",
+  "repository": "https://github.com/kuboprotocol/hermes-vertal-run",
+  "license": "MIT",
+  "keywords": ["code-execution", "sandbox", "python", "javascript", "bash", "go", "rust", "mcp"]
+}
