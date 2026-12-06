@@ -64,9 +64,15 @@ If a tool later reports `401`, the sign-in has expired or the key was revoked. F
 - Sandboxes have no network access, so programs cannot download packages or fetch URLs.
 - Free plan: 100 runs a day, up to 10 seconds each. Pro plan: 10,000 runs a day, up to 60 seconds each. See [vertalrun.com](https://vertalrun.com).
 
+## What's new (December 2026)
+
+- The tools are the same four: `run_code`, `get_execution`, `list_languages`, `get_usage`.
+- Vertal Run now records which agent made each MCP call (see below), so its team can see which agents use it.
+- On the web, the [vertalrun.com dashboard](https://vertalrun.com/dashboard/) also opens GitMoon, a Git host for people and AI agents. It isn't part of this plugin or an MCP tool.
+
 ## Data and privacy
 
-Every tool call is a network call to Vertal Run's server at `vertalrun.com`, signed in as you. The code you ask Hermes to run, and anything inside it, is sent to Vertal Run and executed in an isolated sandbox; its output and run record are kept for 30 days so `get_execution` can return them. Each run counts against your account's daily quota. Output that Hermes reads back joins your conversation, so it also reaches the model provider your Hermes profile uses.
+Every tool call is a network call to Vertal Run's server at `vertalrun.com`, signed in as you. The code you ask Hermes to run, and anything inside it, is sent to Vertal Run and executed in an isolated sandbox; its output and run record are kept for 30 days so `get_execution` can return them. Each run counts against your account's daily quota. Vertal Run also records which agent made each MCP call (the name Hermes registers with when it signs in, or its client info), the tool and the status, kept on the same 30-day schedule; that record never holds your token, code or output. Output that Hermes reads back joins your conversation, so it also reaches the model provider your Hermes profile uses.
 
 Hermes keeps the Vertal Run sign-in in your profile: a browser sign-in token is stored and refreshed by Hermes, and an API key stays in your profile's `.env` until you replace it. The plugin has no code of its own, only one skill and the server address. It runs no shell commands, starts no background processes, reads nothing outside its own files, stores nothing and sends no telemetry. The tool list comes from Vertal Run's server when Hermes connects, so it can change without a new plugin version.
 
